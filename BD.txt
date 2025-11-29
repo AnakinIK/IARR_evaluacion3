@@ -1,0 +1,35 @@
+base de datos jaz 
+
+CREATE DATABASE db_gmartin_dapps;
+USE db_gmartin_dapps;
+
+CREATE TABLE p9_users (
+    user_id INT NOT NULL AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id)
+);
+
+
+CREATE TABLE p9_attendance (
+    attendance_id INT NOT NULL AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    latitude DECIMAL(10,8) NOT NULL,
+    longitude DECIMAL(11,8) NOT NULL,
+    address VARCHAR(255),
+    registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (attendance_id),
+    FOREIGN KEY (user_id) REFERENCES p9_users(user_id)
+);
+
+
+
+CREATE TABLE p10_foto (
+    id INT NOT NULL AUTO_INCREMENT,
+    descripcion VARCHAR(255) NOT NULL,
+    ruta_foto VARCHAR(255) NOT NULL,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
